@@ -1,0 +1,37 @@
+{{/* armands-ui lábléc (.footer-links) – dev/labs/site közös lábléce.
+     Hívás: {{ partial "armands-ui/footer.html" . }}
+
+     Konfiguráció (oldalanként):
+     - linkek: [[menus.footer]] (name = i18n kulcs, url "/…" → relLangURL,
+       params.icon = Iconoir ikon, opcionális)
+     - params.armandsUI.footer.wrap    = true → belső <div class="wrap"> (dev/labs)
+     - params.armandsUI.footer.owner   = a © utáni név (alap: site.Title)
+     - params.armandsUI.footer.credit  = { text = "<i18n>", name = "<i18n>", url = "…" }
+                                         → " | <text> <a href=url>name</a>" (site: rajzoló)
+     - params.armandsUI.footer.scripts = a lábléc után betöltött script-partial
+                                         (alap: "armands-ui/scripts.html") */}}
+{{- $cfg := (site.Params.armandsui | default dict).footer | default dict -}}
+<footer class="footer-links">
+{{- if $cfg.wrap }}
+  <div class="wrap">
+{{- end }}
+    <div class="footer-link">
+      <ul>
+        <li>
+        {{- range site.Menus.footer }}
+          {{- $url := .URL }}{{ if hasPrefix $url "/" }}{{ $url = relLangURL $url }}{{ end }}
+          <a href="{{ $url }}">{{ with .Params.icon }}{{ partial "icon.html" . }} {{ end }}{{ i18n .Name | default .Name }}</a>
+        {{- end }}
+        </li>
+      </ul>
+    </div>
+    <div class="copyright">
+      <p class="copyright-year">
+        &copy; <span data-year>{{ now.Format "2006" }}</span> {{ $cfg.owner | default site.Title }}{{ with $cfg.credit }} | {{ i18n .text }} <a href="{{ .url }}">{{ i18n .name }}</a>{{ end }}
+      </p>
+    </div>
+{{- if $cfg.wrap }}
+  </div>
+{{- end }}
+</footer>
+{{ partial ($cfg.scripts | default "armands-ui/scripts.html") . }}

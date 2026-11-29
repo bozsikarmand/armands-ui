@@ -1,0 +1,17 @@
+{{/* armands-ui social-blokk (.social-media-profiles).
+     Hívás: {{ partial "armands-ui/social.html" . }}
+     Adat: data/armandsui/social.toml (armands-ui alap; a projekt felülírhatja).
+     params.armandsUI.social.heading = a csoportcímek szintje (alap: "h3"; site: "h2"). */}}
+{{- $h := ((site.Params.armandsui | default dict).social | default dict).heading | default "h3" -}}
+<div class="social-media-profiles">
+  {{- range hugo.Data.armandsui.social.groups }}
+  <div class="social-media-profile">
+    {{ printf "<%s>" $h | safeHTML }}{{ i18n .title }}{{ printf "</%s>" $h | safeHTML }}
+    <ul>
+      {{- range .links }}
+      <li><a href="{{ .url }}"><i class="fab {{ .fab }}"></i> {{ .name }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</div>

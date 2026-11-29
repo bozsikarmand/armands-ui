@@ -1,0 +1,31 @@
+# armands-ui – Hugo téma-komponens (lásd README.md)
+# Ha egy modul saját mountokat definiál, a Hugo alapértelmezett mountjai
+# elvesznek, ezért itt mind fel van sorolva.
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = "0.153.0"
+
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  # A dizájnréteg EGYETLEN fájl: sima CSS-ként a static alól töltődik
+  # (/assets/stylesheets/armands-ui.css), a Sass-os oldalak (CV, blog) pedig
+  # ugyanezt a fájlt érik el az assets/sass alatt: @use 'armands-ui' vagy
+  # meta.load-css("armands-ui").
+  [[module.mounts]]
+    source = "static/assets/stylesheets/armands-ui.css"
+    target = "assets/sass/armands-ui.css"

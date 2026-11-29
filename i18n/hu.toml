@@ -1,0 +1,12 @@
+# armands-ui alapértelmezett szövegei – az oldal i18n-je felülírhatja őket
+[ui]
+skipToContent = "Ugrás a főtartalomra"
+themeToggle = "Váltás sötét és világos téma között"
+selectLanguage = "Nyelv kiválasztása"
+menuOpen = "Menü megnyitása"
+menuClose = "Menü bezárása"
+privacy = "Adatvédelmi irányelveim"
+cookies = "Süti szabályzatom"
+connect_title = "Elérhetőségeim"
+social_title = "Közösségi"
+network_title = "Hálózatokon"

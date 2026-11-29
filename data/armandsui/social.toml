@@ -1,0 +1,48 @@
+# A közös social-blokk (partial "armands-ui/social.html") profiljai.
+# Brand ikon: FontAwesome Brands (fab), mert az Iconoir licence kizárja őket.
+# Felülírás oldalanként: a projekt saját data/armandsui/social.toml-ja.
+
+[[groups]]
+  title = "ui.connect_title"
+  [[groups.links]]
+    name = "Instagram"
+    url = "https://instagram.com/bozsikarmand"
+    fab = "fa-instagram"
+  [[groups.links]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/bozsikarmand"
+    fab = "fa-linkedin-in"
+  [[groups.links]]
+    name = "Dribbble"
+    url = "https://dribbble.com/bozsikarmand"
+    fab = "fa-dribbble"
+
+[[groups]]
+  title = "ui.social_title"
+  [[groups.links]]
+    name = "Twitter"
+    url = "https://twitter.com/bozsikarmand"
+    fab = "fa-twitter"
+  [[groups.links]]
+    name = "Reddit"
+    url = "https://reddit.com/u/armandbozsik"
+    fab = "fa-reddit"
+  [[groups.links]]
+    name = "Teams"
+    url = "https://teams.microsoft.com"
+    fab = "fa-microsoft"
+
+[[groups]]
+  title = "ui.network_title"
+  [[groups.links]]
+    name = "Facebook"
+    url = "https://facebook.com/bozsikarmand"
+    fab = "fa-facebook"
+  [[groups.links]]
+    name = "YouTube"
+    url = "http://www.youtube.com/c/ArmandBozsik"
+    fab = "fa-youtube"
+  [[groups.links]]
+    name = "Keybase"
+    url = "https://keybase.io/bozsikarmand"
+    fab = "fa-keybase"

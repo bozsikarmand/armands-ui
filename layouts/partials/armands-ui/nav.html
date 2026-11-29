@@ -1,0 +1,35 @@
+{{/* armands-ui felső sáv (.au-topbar) – dev/labs/site közös navigációja.
+     Hívás: {{ partial "armands-ui/nav.html" . }}
+
+     Konfiguráció (oldalanként):
+     - menüpontok: [[menus.main]] (config/_default/menus.toml)
+         name   = i18n kulcs (pl. "ui.nav_home"); ha nincs ilyen kulcs, a név szó szerint
+         url    = "/…" → nyelvi előtaggal (relLangURL); "https://…" → változatlanul
+         weight = sorrend
+         params.icon = Iconoir ikon neve (assets/icons/<név>.svg), opcionális
+     - params.armandsUI.brand       = a bal oldali márkanév (alap: site.Title)
+     - params.armandsUI.markActive  = true → az aktuális oldal menüpontja
+                                      aria-current="page" + .is-active (alap: ki) */}}
+{{- $page := . -}}
+{{- $cfg := site.Params.armandsui | default dict -}}
+{{- $markActive := $cfg.markactive | default false -}}
+<nav class="au-topbar" id="site-topbar" role="navigation" aria-label="main navigation">
+  <div class="au-topbar__inner">
+    <a class="au-topbar__brand" href="{{ relLangURL "/" }}">{{ $cfg.brand | default site.Title }}</a>
+    <ul class="au-topbar__menu">
+      {{- range site.Menus.main }}
+        {{- $url := .URL }}{{ if hasPrefix $url "/" }}{{ $url = relLangURL $url }}{{ end }}
+        {{- $active := and $markActive (eq $url $page.RelPermalink) }}
+      <li><a href="{{ $url }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>{{ with .Params.icon }}{{ partial "icon.html" . }} {{ end }}{{ i18n .Name | default .Name }}</a></li>
+      {{- end }}
+    </ul>
+    <div class="au-topbar__tools">
+{{ partial "armands-ui/lang-switch.html" . }}
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="{{ i18n "ui.themeToggle" }}"><span class="icon-sun">{{ partial "icon.html" "sun-light" }}</span><span class="icon-moon">{{ partial "icon.html" "half-moon" }}</span></button>
+    </div>
+  </div>
+  <button type="button" id="menu-toggle" class="menu-fab au-menu-fab" aria-expanded="false" aria-controls="site-topbar"
+        aria-label="{{ i18n "ui.menuOpen" }}"><span class="icon-menu">{{ partial "icon.html" "menu" }}</span><span class="icon-close">{{ partial "icon.html" "xmark" }}</span></button>
+
+</nav>
+<div class="menu-backdrop au-menu-backdrop" id="menu-backdrop" hidden></div>

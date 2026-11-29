@@ -1,0 +1,11 @@
+name = "armands-ui"
+license = "MIT"
+description = "Az armands-oldalak közös UI-rétege: dizájnréteg (armands-ui.css), JS, Iconoir ikonok, zászlók, faviconok, fontok, valamint közös nav/lábléc/social partialok."
+homepage = "https://gitlab.com/bozsikarmand/armands-ui"
+tags = ["component", "design-system"]
+features = ["design-tokens", "iconoir", "i18n", "dark-mode"]
+min_version = "0.153.0"
+
+[author]
+  name = "Armand Viktor Bozsik"
+  homepage = "https://armands.site"

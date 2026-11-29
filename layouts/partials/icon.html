@@ -1,0 +1,9 @@
+{{/* Iconoir SVG ikon inline beágyazva (armands-ui): {{ partial "icon.html" "home" }}
+   Az SVG-k az armands-ui assets/icons/ alól jönnek; oldal-specifikus ikon a
+   projekt saját assets/icons/ mappájába tehető (az felülírja a közöset). */}}
+{{- $icon := resources.Get (printf "icons/%s.svg" .) -}}
+{{- if $icon -}}
+<span class="au-icon" aria-hidden="true">{{ $icon.Content | safeHTML }}</span>
+{{- else -}}
+<!-- iconoir hiany: {{ . }} -->
+{{- end -}}

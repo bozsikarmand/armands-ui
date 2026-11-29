@@ -1,0 +1,23 @@
+{{/* armands-ui nyelvváltó (.au-lang). Hívás: {{ partial "armands-ui/lang-switch.html" . }}
+     Zászlók: /assets/flags/<gb|hu>.svg (armands-ui static). A link az oldal
+     fordítására mutat, ha van; különben a nyelv gyökerére (/<lang>/). */}}
+      <span class="lang-switch au-lang" data-lang-switch>
+        <button type="button" class="au-lang__btn" data-lang-switch-btn aria-expanded="false"
+                aria-label="{{ i18n "ui.selectLanguage" }}" title="{{ i18n "ui.selectLanguage" }}">{{ partial "icon.html" "globe" }}</button>
+        <span class="au-lang__menu">
+          {{ $pageLang := .Lang }}
+          {{ range hugo.Sites }}
+            {{ $lang := .Language.Lang }}
+            {{ $flag := "gb" }}{{ if eq $lang "hu" }}{{ $flag = "hu" }}{{ end }}
+            {{ $url := printf "/%s/" $lang }}
+            {{ range $.Page.AllTranslations }}
+              {{ if eq .Lang $lang }}{{ $url = .RelPermalink }}{{ end }}
+            {{ end }}
+            <a href="{{ $url }}" hreflang="{{ $lang }}" lang="{{ $lang }}"
+               class="au-lang__item{{ if eq $lang $pageLang }} is-active{{ end }}">
+              <img src="/assets/flags/{{ $flag }}.svg" alt="" width="18" height="13" loading="lazy">
+              <span>{{ .Language.Label }}</span>
+            </a>
+          {{ end }}
+        </span>
+      </span>
