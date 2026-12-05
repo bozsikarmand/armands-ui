@@ -1,5 +1,8 @@
 # A közös social-blokk (partial "armands-ui/social.html") profiljai.
-# Brand ikon: FontAwesome Brands (fab), mert az Iconoir licence kizárja őket.
+# icon = ikonnév az assets/icons/ alól (partial "icon.html"): Iconoir 7.12,
+# ahol nincs ilyen márka (Reddit, Keybase), Simple Icons (CC0). Twitter → X-logó;
+# Teams → az Iconoir windows-logója (Microsoft Teams sem az Iconoirban, sem a
+# Simple Iconsban nincs).
 # Felülírás oldalanként: a projekt saját data/armandsui/social.toml-ja.
 
 [[groups]]
@@ -7,42 +10,42 @@
   [[groups.links]]
     name = "Instagram"
     url = "https://instagram.com/bozsikarmand"
-    fab = "fa-instagram"
+    icon = "instagram"
   [[groups.links]]
     name = "LinkedIn"
     url = "https://www.linkedin.com/in/bozsikarmand"
-    fab = "fa-linkedin-in"
+    icon = "linkedin"
   [[groups.links]]
     name = "Dribbble"
     url = "https://dribbble.com/bozsikarmand"
-    fab = "fa-dribbble"
+    icon = "dribbble"
 
 [[groups]]
   title = "ui.social_title"
   [[groups.links]]
     name = "Twitter"
     url = "https://twitter.com/bozsikarmand"
-    fab = "fa-twitter"
+    icon = "x"
   [[groups.links]]
     name = "Reddit"
     url = "https://reddit.com/u/armandbozsik"
-    fab = "fa-reddit"
+    icon = "reddit"
   [[groups.links]]
     name = "Teams"
     url = "https://teams.live.com/meet/93112130135169?p=WV1KDoYov6PYBWGGAr"
-    fab = "fa-microsoft"
+    icon = "windows"
 
 [[groups]]
   title = "ui.network_title"
   [[groups.links]]
     name = "Facebook"
     url = "https://facebook.com/bozsikarmand"
-    fab = "fa-facebook"
+    icon = "facebook"
   [[groups.links]]
     name = "YouTube"
     url = "http://www.youtube.com/c/ArmandBozsik"
-    fab = "fa-youtube"
+    icon = "youtube"
   [[groups.links]]
     name = "Keybase"
     url = "https://keybase.io/bozsikarmand"
-    fab = "fa-keybase"
+    icon = "keybase"

@@ -1,0 +1,57 @@
+{{/* armands-ui megosztási kép (og:image, 1200×630) + a hozzá tartozó meta-tagek.
+     Hívás a <head>-ben:  {{ partial "armands-ui/og.html" (dict "page" .) }}
+     Opcionális kulcsok:
+       "line"  – a név alatti sor (alap: nyitóoldalon params.armandsUI.og.line,
+                 egyébként az oldal címe; ha az üres, a line paraméter)
+       "name"  – a nagy felirat (alap: params.armandsUI.og.name, majd site.Title)
+     Kimenet: og:image (+width/height/alt/type), twitter:card, twitter:image.
+     Az og:title/description/url és a twitter:title/site az oldalé marad.
+
+     Hugo image processing: a háttér (base.png), a portré-rajz (portrait.jpg,
+     rajzolta: Csavajda Dóra) és a közös fontok (Montserrat 600, Lora) az
+     armands-ui assets/armands-ui/ alól jönnek; a fontokat a hugo.toml mountolja
+     (static/assets/fonts/google-webfonts/truetype → assets/armands-ui/fonts).
+     module.imports-os oldalaknál (CV, blog) ezt a mountot fel kell venni. */}}
+{{- $p := .page -}}
+{{- $cfg := (site.Params.armandsui | default dict).og | default dict -}}
+{{- $name := .name | default $cfg.name | default site.Title -}}
+{{- $line := .line -}}
+{{- if not $line -}}
+  {{- if $p.IsHome }}{{ $line = $cfg.line }}{{ else }}{{ $line = $p.Title }}{{ end -}}
+  {{- $line = $line | default $cfg.line | default $p.Title -}}
+{{- end -}}
+{{- $line = $line | plainify | htmlUnescape | truncate 90 -}}
+{{- $host := (urls.Parse site.BaseURL).Host -}}
+
+{{- $base := resources.Get "armands-ui/og/base.png" -}}
+{{- $portrait := resources.Get "armands-ui/og/portrait.jpg" -}}
+{{- $fName := resources.Get "armands-ui/fonts/montserrat-v12-latin-ext_latin-600.ttf" -}}
+{{- $fLine := resources.Get "armands-ui/fonts/lora-v12-latin-ext_latin-regular.ttf" -}}
+{{- $fHost := resources.Get "armands-ui/fonts/montserrat-v12-latin-ext_latin-regular.ttf" -}}
+
+{{- if and $base $portrait -}}
+  {{/* Bal panel: az images.Text a kép szélességéig tördel, ezért a szöveg
+       külön 570 px széles panelre kerül, és az kerül a háttérre. */}}
+  {{- $optName := dict "x" 64 "y" 150 "size" 54 "linespacing" 10 "color" "#FFD866" -}}
+  {{- $optLine := dict "x" 64 "y" 330 "size" 32 "linespacing" 14 "color" "#FCFCFA" -}}
+  {{- $optHost := dict "x" 64 "y" 530 "size" 24 "color" "#aed581" -}}
+  {{- with $fName }}{{ $optName = merge $optName (dict "font" .) }}{{ end -}}
+  {{- with $fLine }}{{ $optLine = merge $optLine (dict "font" .) }}{{ end -}}
+  {{- with $fHost }}{{ $optHost = merge $optHost (dict "font" .) }}{{ end -}}
+  {{- $panel := $base.Crop "570x630 TopLeft" | images.Filter
+        (images.Text $name $optName)
+        (images.Text $line $optLine)
+        (images.Text $host $optHost) -}}
+  {{- $img := $base | images.Filter
+        (images.Overlay $panel 0 0)
+        (images.Overlay ($portrait.Fill "630x630 Center") 570 0) -}}
+  {{- $img = $img.Process "jpg q82" -}}
+  {{- $img = $img | resources.Copy (printf "assets/og/%s.jpg" (substr (md5 (print $name "|" $line "|" $host)) 0 16)) -}}
+<meta property="og:image" content="{{ $img.Permalink }}"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="{{ $img.Width }}"/>
+<meta property="og:image:height" content="{{ $img.Height }}"/>
+<meta property="og:image:alt" content="{{ $name }} – {{ $line }}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="{{ $img.Permalink }}"/>
+{{- end -}}

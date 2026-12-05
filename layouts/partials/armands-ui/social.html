@@ -9,7 +9,7 @@
     {{ printf "<%s>" $h | safeHTML }}{{ i18n .title }}{{ printf "</%s>" $h | safeHTML }}
     <ul>
       {{- range .links }}
-      <li><a href="{{ .url }}"><i class="fab {{ .fab }}"></i> {{ .name }}</a></li>
+      <li><a href="{{ .url }}">{{ with .icon }}{{ partial "icon.html" . }} {{ end }}{{ .name }}</a></li>
       {{- end }}
     </ul>
   </div>

@@ -48,6 +48,9 @@
      v1.7.4 (2026-11-15) – a gépelő tagline inline-block (a JS min-width-ért)
      v1.9 (2026-11-29) – egyetlen forrás az armands-ui repóban; a CV/blog
        Sass-ból ugyanezt a .css-t tölti be (nincs több _armands-ui.scss másolat)
+     v1.10 (2026-12-05) – Font Awesome helyett Iconoir/Simple Icons márkaikonok
+       (.social-media-profiles .au-icon a régi fab-glif méretén); a bio/kontakt
+       szöveg balra zárt (nem sorkizárt); OG-kép partial (armands-ui/og.html)
      (.au-container .au-cluster .au-stack .au-switcher .au-grid-auto)
      + komponens-primitívek (.au-pill .au-field .au-kbd .au-badge)
    ========================================================================== */
@@ -645,7 +648,7 @@
 
 /* Szöveg-blokk (biography/contact közös minta). */
 .biography { padding: 20px 0; }
-.biography p, .contact p { color: var(--muted); text-align: justify; text-justify: inter-word; }
+.biography p, .contact p { color: var(--muted); text-align: left; } /* v1.10: justify helyett (szellős szóközök keskeny oszlopban) */
 .biography a, .contact a { color: var(--muted); transition-duration: 0.5s; border-bottom: 1px dotted var(--muted); }
 .biography a:hover, .contact a:hover { color: var(--link); transition-duration: 0.1s; border-bottom: 1px solid var(--link); }
 .contact { padding: 20px 0; }
@@ -793,3 +796,13 @@ html[data-theme="monolight"] .theme-toggle .icon-moon { display: inline-flex; }
 .au-menu-fab .icon-close { display: none; }
 .au-menu-fab[aria-expanded="true"] .icon-menu { display: none; }
 .au-menu-fab[aria-expanded="true"] .icon-close { display: inline-flex; }
+
+/* ---- v1.10 (2026-12-05) ---- */
+
+/* A social-linkek márkaikonjai (korábban FA fab glif: 1em, alapvonalon). */
+.social-media-profiles .au-icon { width: 1em; height: 1em; vertical-align: -0.125em; }
+
+/* A lábléc-linkek több sorba törhetnek (site: Laborok/Eszközeim/Most is itt):
+   egy link ne törjön ketté, a sorok ne tapadjanak össze. */
+.footer-links .footer-link ul li { line-height: 1.6; }
+.footer-links .footer-link ul li a { white-space: nowrap; }

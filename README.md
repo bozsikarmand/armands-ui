@@ -14,10 +14,11 @@ fájloknak nincs több másolata az oldal-repókban.
 | `static/assets/scripts/` | `theme-init.js`, `theme.js`, `lang-switch.js`, `year.js`, `to-top.js`, `lang-redirect.js` | `/assets/scripts/…` |
 | `static/assets/flags/` | `gb.svg`, `hu.svg` (nyelvváltó) | `/assets/flags/…` |
 | `static/assets/icons/`, `static/favicon.ico` | faviconok, `site.webmanifest`, badge-ek | `/assets/icons/…` |
-| `static/assets/fonts/` | FontAwesome Free (csak brand ikonokhoz) + Montserrat/Lora webfontok | `/assets/fonts/…` |
-| `assets/icons/*.svg` | Iconoir 7.12 ikonok (az összes oldal uniója) | inline, `partial "icon.html"` |
+| `static/assets/fonts/` | Montserrat/Lora webfontok (a TTF-ek `assets/armands-ui/fonts/`-ként is mountolva, az OG-képhez) | `/assets/fonts/…` |
+| `assets/icons/*.svg` | Iconoir 7.12 ikonok (az összes oldal uniója), márkaikonok is; `reddit`, `keybase`: Simple Icons | inline, `partial "icon.html"` |
+| `assets/armands-ui/og/` | az OG-kép háttere és a portré-rajz (Csavajda Dóra rajza) | csak a generált kép: `/assets/og/<hash>.jpg` |
 | `layouts/partials/icon.html` | Iconoir inline-partial (`.au-icon`) | – |
-| `layouts/partials/armands-ui/` | közös `nav.html`, `footer.html`, `social.html`, `lang-switch.html`, `scripts.html` | – |
+| `layouts/partials/armands-ui/` | közös `nav.html`, `footer.html`, `social.html`, `lang-switch.html`, `scripts.html`, `og.html` | – |
 | `i18n/{en,hu}.toml` | a közös komponensek alapszövegei (`ui.selectLanguage`, `ui.menuOpen` …) | – |
 | `data/armandsui/social.toml` | a social-blokk profiljai | – |
 
@@ -121,6 +122,28 @@ A CV fejléce (szekció-navigáció + kereső) és lábléce (kapcsolat), illetv
 blog zzo-alapú navbarja/lábléce szerkezetileg más, ezért nem ezeket a
 partialokat használják – csak a réteget, az ikonokat és a zászlókat.
 
+## Megosztási kép (og.html)
+
+```go-html-template
+{{/* a <head>-ben, az og:title/description/url mellett */}}
+{{ partial "armands-ui/og.html" (dict "page" . "line" (i18n "ui.tagline")) }}
+```
+
+1200×630-as JPG Hugo image processinggel: bal oldalt a név (Montserrat 600),
+alatta egy sor (Lora) és a domain, jobbra a portré-rajz. Kimenet: `og:image`
+(abszolút URL, `/assets/og/<hash>.jpg`), `og:image:type/width/height/alt`,
+`twitter:card` (`summary_large_image`), `twitter:image` – ezeket az oldal ne
+írja ki még egyszer. Kulcsok: `page` (kötelező), `name` (alap:
+`params.armandsUI.og.name`, majd `site.Title`), `line` (alap: nyitóoldalon
+`params.armandsUI.og.line`, máshol az oldal címe). module.imports-os
+oldalaknál (CV, blog) a fontokhoz még egy mount kell:
+
+```toml
+    [[module.imports.mounts]]
+      source = "static/assets/fonts/google-webfonts/truetype"
+      target = "assets/armands-ui/fonts"
+```
+
 ## Frissítési folyamat
 
 1. Módosítás **itt** (armands-ui), a réteg-fejlécben verzió-bejegyzéssel
@@ -141,6 +164,8 @@ oldal-téma megelőzi az armands-ui-t).
 
 ## Licencek
 
-Iconoir (MIT), FontAwesome Free (ikonok CC BY 4.0, fontok SIL OFL 1.1, kód
-MIT), Montserrat és Lora (SIL OFL 1.1). Brand ikonokhoz FontAwesome Brands
-(`fab`), mert az Iconoir licence kizárja őket.
+Iconoir 7.12 (MIT, a márkaikonok is), Simple Icons (CC0 1.0: `reddit.svg`,
+`keybase.svg`; a márkanevek és logók a tulajdonosaik védjegyei), Montserrat és
+Lora (SIL OFL 1.1). A portré-rajz (`assets/armands-ui/og/portrait.jpg`)
+Csavajda Dóra munkája, az armands-oldalak saját használatára. Font Awesome
+2026-12-05 óta nincs.

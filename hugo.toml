@@ -29,3 +29,9 @@
   [[module.mounts]]
     source = "static/assets/stylesheets/armands-ui.css"
     target = "assets/sass/armands-ui.css"
+  # A közös fontok TTF-változata az OG-kép feliratához (partial
+  # "armands-ui/og.html", images.Text). module.imports-os oldalaknál
+  # (CV, blog) ezt a mountot az importnál is fel kell venni.
+  [[module.mounts]]
+    source = "static/assets/fonts/google-webfonts/truetype"
+    target = "assets/armands-ui/fonts"
