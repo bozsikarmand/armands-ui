@@ -648,7 +648,7 @@
 
 /* Szöveg-blokk (biography/contact közös minta). */
 .biography { padding: 20px 0; }
-.biography p, .contact p { color: var(--muted); text-align: left; } /* v1.10: justify helyett (szellős szóközök keskeny oszlopban) */
+.biography p, .contact p { color: var(--muted); text-align: justify; text-justify: inter-word; } /* v1.10.1: vissza sorkizártra (felhasználói kérés) */
 .biography a, .contact a { color: var(--muted); transition-duration: 0.5s; border-bottom: 1px dotted var(--muted); }
 .biography a:hover, .contact a:hover { color: var(--link); transition-duration: 0.1s; border-bottom: 1px solid var(--link); }
 .contact { padding: 20px 0; }
