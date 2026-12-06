@@ -6,6 +6,8 @@
        params.icon = Iconoir ikon, opcionális)
      - params.armandsUI.footer.wrap    = true → belső <div class="wrap"> (dev/labs)
      - params.armandsUI.footer.owner   = a © utáni név (alap: site.Title)
+     - params.armandsUI.footer.license = a kód licencének URL-je → " · Content: all rights
+                                         reserved · Code: <a>MIT</a>" (ui.rights_* i18n)
      - params.armandsUI.footer.credit  = { text = "<i18n>", name = "<i18n>", url = "…" }
                                          → " | <text> <a href=url>name</a>" (site: rajzoló)
      - params.armandsUI.footer.scripts = a lábléc után betöltött script-partial
@@ -27,7 +29,7 @@
     </div>
     <div class="copyright">
       <p class="copyright-year">
-        &copy; <span data-year>{{ now.Format "2006" }}</span> {{ $cfg.owner | default site.Title }}{{ with $cfg.credit }} | {{ i18n .text }} <a href="{{ .url }}">{{ i18n .name }}</a>{{ end }}
+        &copy; <span data-year>{{ now.Format "2006" }}</span> {{ $cfg.owner | default site.Title }}{{ with $cfg.license }} · {{ i18n "ui.rights_content" }} · {{ i18n "ui.rights_code" }}: <a href="{{ . }}">MIT</a>{{ end }}{{ with $cfg.credit }} | {{ i18n .text }} <a href="{{ .url }}">{{ i18n .name }}</a>{{ end }}
       </p>
     </div>
 {{- if $cfg.wrap }}
