@@ -1,10 +1,15 @@
+**English** · [Magyar](README.hu.md)
+
 # armands-ui
 
 Shared UI layer of the armands Hugo sites (armands.dev, labs.armands.dev,
 armands.site, armands.cv, armands.blog), packaged as one **Hugo theme
 component**. Every site pulls it in as a git submodule at `themes/armands-ui`,
-so the shared files exist in exactly one place.
+so the shared files exist in exactly one place and the site repos hold no
+copies of them.
 
+- **Status:** active, started in November 2026. The design layer carries its
+  own version history in the header of `armands-ui.css` (currently v1.10).
 - **Requires:** Hugo **0.153.0 or newer** (`min_version` in `theme.toml`,
   `module.hugoVersion` in `hugo.toml`). The component itself works with the
   standard edition; the consuming sites pin Hugo **extended** in their
@@ -14,105 +19,60 @@ so the shared files exist in exactly one place.
   (live: <https://armands.dev>) is the most complete consumer: theme list,
   shared nav/footer/social partials, OG image and the visual tests. There is no
   `exampleSite`; to try a change, build armands-dev against your working copy
-  (see below).
-- **Licence:** MIT for the original work, see [LICENSE](LICENSE). Bundled
-  icons (Iconoir: MIT, Simple Icons: CC0 1.0) and fonts (Montserrat, Lora:
-  SIL OFL 1.1) keep their own licences, and the portrait drawing is not
-  openly licensed: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+  (see [Trying a change locally](#trying-a-change-locally)).
 
 ## What is inside
 
-| Path | Contents |
-|---|---|
-| `static/assets/stylesheets/armands-ui.css` | the design layer (tokens, dark and light palette, primitives), one file; also mounted as `assets/sass/armands-ui.css` for Sass consumers |
-| `static/assets/scripts/` | theme toggle, language switch, year, back-to-top, language redirect (no inline JS: the sites use `script-src 'self'`) |
-| `static/assets/{flags,icons,fonts}/`, `static/favicon.ico` | flags, favicons, web fonts |
-| `assets/icons/*.svg` + `layouts/partials/icon.html` | inline SVG icons (`{{ partial "icon.html" "home" }}`) |
-| `layouts/partials/armands-ui/` | shared `nav`, `footer`, `social`, `lang-switch`, `scripts` and `og` (1200×630 share image) partials |
-| `i18n/`, `data/armandsui/` | default strings (EN/HU) and social profiles |
+| Path | Contents | Output URL |
+|---|---|---|
+| `static/assets/stylesheets/armands-ui.css` | the design layer (tokens, dark and light palette, primitives), **one file** | `/assets/stylesheets/armands-ui.css` |
+| (mount) → `assets/sass/armands-ui.css` | the same file as a Sass module (CV, blog) | none (compiled into the Sass output) |
+| `static/assets/scripts/` | `theme-init.js`, `theme.js`, `lang-switch.js`, `year.js`, `to-top.js`, `lang-redirect.js` | `/assets/scripts/…` |
+| `static/assets/flags/` | `gb.svg`, `hu.svg` (language switch) | `/assets/flags/…` |
+| `static/assets/icons/`, `static/favicon.ico` | favicons, `site.webmanifest`, validator badges | `/assets/icons/…` |
+| `static/assets/fonts/` | Montserrat and Lora web fonts (the TTF files are also mounted as `assets/armands-ui/fonts/` for the OG image) | `/assets/fonts/…` |
+| `assets/icons/*.svg` | Iconoir 7.12 icons (the union of all sites), brand icons included; `reddit` and `keybase` from Simple Icons | inline, `partial "icon.html"` |
+| `assets/armands-ui/og/` | background and portrait drawing of the OG image (drawing by Dóra Csavajda) | only the generated image: `/assets/og/<hash>.jpg` |
+| `layouts/partials/icon.html` | inline icon partial (`.au-icon`) | none |
+| `layouts/partials/armands-ui/` | shared `nav.html`, `footer.html`, `social.html`, `lang-switch.html`, `scripts.html`, `og.html` | none |
+| `i18n/{en,hu}.toml` | default strings of the shared components (`ui.selectLanguage`, `ui.menuOpen` …) | none |
+| `data/armandsui/social.toml` | profiles shown in the social block | none |
+
+`hugo.toml` lists every mount, including the Sass mount of the layer. A module
+that declares its own mounts loses Hugo's default mounts, so all of them are
+listed there.
+
+The sites use a Content Security Policy with `script-src 'self'`, so the
+partials contain no inline JavaScript: every script is an external file.
 
 ## Use in a site
 
 ```sh
 git submodule add https://gitlab.com/bozsikarmand/armands-ui.git themes/armands-ui
-git submodule update --init --recursive   # after cloning a site without --recursive
+git submodule update --init      # after cloning a site without --recursive
 ```
 
+### dev / labs / site (plain CSS)
+
 ```toml
-# config/_default/config.toml – the site theme first, so it can override anything
+# config/_default/config.toml – the site theme FIRST, so it can override anything
 theme = ["hugo-theme-armands-dev", "armands-ui"]
 ```
 
-Sass-based sites (CV, blog) use `[[module.imports]]` with restricted mounts
-instead; the Hungarian section below lists the mounts and every config key
-(`[params.armandsUI]`, `menus.toml`).
+`main.css` loads the layer from `/assets/stylesheets/` with
+`@import url('armands-ui.css?v=…')`. The output paths under `/assets/` must stay
+stable: changing them breaks these imports and the caches.
 
-## Trying a change locally
+### CV and blog (Sass)
 
-```sh
-git clone --recursive https://gitlab.com/bozsikarmand/armands-dev.git
-cd armands-dev
-# point the submodule at your working copy of armands-ui, then:
-npm install && npm run build      # pinned Hugo, output in public/
-npm test                          # visual regression + responsive audit
-```
-
----
-
-## Magyar leírás
-
-Az armands-oldalak (armands.dev, labs.armands.dev, armands.site, armands.cv,
-armands.blog) közös UI-rétege **egyetlen repóban**, Hugo téma-komponensként.
-Minden oldal git submodule-ként húzza be a `themes/armands-ui` alá; a közös
-fájloknak nincs több másolata az oldal-repókban.
-
-### Tartalom
-
-| Útvonal | Mi ez | Kimeneti URL |
-|---|---|---|
-| `static/assets/stylesheets/armands-ui.css` | a dizájnréteg (tokenek, paletta, primitívek), **egyetlen fájl** | `/assets/stylesheets/armands-ui.css` |
-| (mount) → `assets/sass/armands-ui.css` | ugyanez a fájl Sass-modulként (CV, blog) | – (a Sass-kimenetbe fordul) |
-| `static/assets/scripts/` | `theme-init.js`, `theme.js`, `lang-switch.js`, `year.js`, `to-top.js`, `lang-redirect.js` | `/assets/scripts/…` |
-| `static/assets/flags/` | `gb.svg`, `hu.svg` (nyelvváltó) | `/assets/flags/…` |
-| `static/assets/icons/`, `static/favicon.ico` | faviconok, `site.webmanifest`, badge-ek | `/assets/icons/…` |
-| `static/assets/fonts/` | Montserrat/Lora webfontok (a TTF-ek `assets/armands-ui/fonts/`-ként is mountolva, az OG-képhez) | `/assets/fonts/…` |
-| `assets/icons/*.svg` | Iconoir 7.12 ikonok (az összes oldal uniója), márkaikonok is; `reddit`, `keybase`: Simple Icons | inline, `partial "icon.html"` |
-| `assets/armands-ui/og/` | az OG-kép háttere és a portré-rajz (Csavajda Dóra rajza) | csak a generált kép: `/assets/og/<hash>.jpg` |
-| `layouts/partials/icon.html` | Iconoir inline-partial (`.au-icon`) | – |
-| `layouts/partials/armands-ui/` | közös `nav.html`, `footer.html`, `social.html`, `lang-switch.html`, `scripts.html`, `og.html` | – |
-| `i18n/{en,hu}.toml` | a közös komponensek alapszövegei (`ui.selectLanguage`, `ui.menuOpen` …) | – |
-| `data/armandsui/social.toml` | a social-blokk profiljai | – |
-
-A `hugo.toml` sorolja fel a mountokat (köztük a réteg Sass-mountját).
-
-### Bekötés egy oldalba
-
-```sh
-git submodule add https://gitlab.com/bozsikarmand/armands-ui.git themes/armands-ui
-git submodule update --init      # klónozás után
-```
-
-#### dev / labs / site (sima CSS)
-
-```toml
-# config/_default/config.toml – az oldal-téma ELŐL, így felülírhat bármit
-theme = ["hugo-theme-armands-dev", "armands-ui"]
-```
-
-A `main.css` továbbra is `@import url('armands-ui.css?v=…')`-tal tölti a
-réteget a `/assets/stylesheets/` alól; a CSP (`script-src 'self'`) változatlan,
-minden script külső fájl.
-
-#### CV és blog (Sass)
-
-Nekik csak a réteg, az ikonok/`icon.html` és a zászlók kellenek, ezért
-`theme` helyett `module.imports`-szal, szűkített mountokkal kötik be (a
-sorrend az elsőbbség: a saját téma az első):
+These sites need only the layer, the icons with `icon.html` and the flags, so
+they import the component with `module.imports` and restricted mounts instead
+of `theme`. The order sets precedence: the site's own theme comes first.
 
 ```toml
 [module]
   [[module.imports]]
-    path = "hugo-theme-cv"            # ill. "armands-blog"
+    path = "hugo-theme-cv"            # or "armands-blog"
   [[module.imports]]
     path = "armands-ui"
     [[module.imports.mounts]]
@@ -129,16 +89,16 @@ sorrend az elsőbbség: a saját téma az első):
       target = "static/assets/flags"
 ```
 
-Sass-ból: `@include meta.load-css("armands-ui");` (CV) vagy `@use 'armands-ui';`
-(blog). A Dart Sass a `.css`-t sima CSS-ként tölti be; a kimenet tartalmilag
-azonos a korábbi `_armands-ui.scss`-másolatéval (`transparent` marad
-`rgba(0,0,0,0)` helyett).
+From Sass: `@include meta.load-css("armands-ui");` (CV) or `@use 'armands-ui';`
+(blog). Dart Sass loads the `.css` file as plain CSS; the output has the same
+content as the earlier `_armands-ui.scss` copy (`transparent` stays instead of
+`rgba(0,0,0,0)`).
 
-A blog-téma (`armands-blog-theme`) exampleSite-ja ugyanígy importálja; a
-futtatáshoz a két repónak egymás mellett kell lennie:
+The exampleSite of the blog theme (`armands-blog-theme`) imports the component
+the same way; to run it, the two repositories must sit next to each other:
 `cd exampleSite && hugo server --themesDir ../..`.
 
-### Közös nav és lábléc (dev / labs / site)
+## Shared nav and footer (dev / labs / site)
 
 ```go-html-template
 {{ partial "armands-ui/nav.html" . }}
@@ -146,58 +106,62 @@ futtatáshoz a két repónak egymás mellett kell lennie:
 {{ partial "armands-ui/footer.html" . }}
 ```
 
-Az oldal configjából vezérelt:
+They are driven by the site configuration:
 
 ```toml
 # config/_default/menus.toml
-[[main]]                       # felső sáv menüpontjai
-  name = "ui.nav_projects"     # i18n kulcs (ha nincs ilyen, a név szó szerint)
-  url = "/projects/"           # "/…" → nyelvi előtaggal (relLangURL); "https://…" változatlan
+[[main]]                       # items of the top bar
+  name = "ui.nav_projects"     # i18n key (used literally if no such key exists)
+  url = "/projects/"           # "/…" → with language prefix (relLangURL); "https://…" unchanged
   weight = 20
-  params.icon = "folder"       # Iconoir ikon (assets/icons/<név>.svg), opcionális
-[[footer]]                     # lábléc linkjei, ugyanígy
+  params.icon = "folder"       # Iconoir icon (assets/icons/<name>.svg), optional
+[[footer]]                     # footer links, same format
   name = "ui.privacy"
   url = "/privacy-policy/"
   params.icon = "privacy-policy"
 
 # config/_default/config.toml
 [params.armandsUI]
-  brand = "…"                  # bal oldali márkanév (alap: site.Title)
-  markActive = false           # true → aktuális menüpont: .is-active + aria-current="page"
+  brand = "…"                  # brand name on the left (default: site.Title)
+  markActive = false           # true → current item gets .is-active + aria-current="page"
 [params.armandsUI.footer]
-  wrap = true                  # belső <div class="wrap"> (dev, labs)
-  owner = "Armand Viktor Bozsik"   # © utáni név (alap: site.Title)
-  scripts = "scripts.html"     # a lábléc utáni script-partial (alap: "armands-ui/scripts.html")
-  [params.armandsUI.footer.credit] # opcionális " | <text> <a href=url>name</a>" (site: rajzoló)
+  wrap = true                  # inner <div class="wrap"> (dev, labs)
+  owner = "Armand Viktor Bozsik"   # name after © (default: site.Title)
+  license = "https://…/LICENSE"    # optional: adds " · Content: all rights reserved · Code: MIT"
+  scripts = "scripts.html"     # script partial after the footer (default: "armands-ui/scripts.html")
+  [params.armandsUI.footer.credit] # optional " | <text> <a href=url>name</a>" (site: illustrator)
     text = "ui.copyright"
     name = "ui.artist_name"
     url = "https://…"
 [params.armandsUI.social]
-  heading = "h2"               # a social-csoportcímek szintje (alap: "h3")
+  heading = "h2"               # heading level of the social groups (default: "h3")
 ```
 
-A menüpontok szövegei (`ui.nav_*`) az oldal saját i18n-jében vannak; a közös
-komponens-szövegek az armands-ui `i18n/`-jében (az oldal felülírhatja).
+The menu labels (`ui.nav_*`) live in each site's own i18n files; the strings of
+the shared components live in `i18n/` here, and a site can override them. The
+owner name can be set per language with `[hu.params.armandsUI.footer] owner`,
+because language params are deep-merged with the global ones.
 
-A CV fejléce (szekció-navigáció + kereső) és lábléce (kapcsolat), illetve a
-blog zzo-alapú navbarja/lábléce szerkezetileg más, ezért nem ezeket a
-partialokat használják – csak a réteget, az ikonokat és a zászlókat.
+The CV header (section navigation and search) and footer (contact), and the
+blog's zzo-based navbar and footer, are structurally different, so they do not
+use these partials: they use only the layer, the icons and the flags.
 
-### Megosztási kép (og.html)
+## Share image (og.html)
 
 ```go-html-template
-{{/* a <head>-ben, az og:title/description/url mellett */}}
+{{/* in <head>, next to og:title/description/url */}}
 {{ partial "armands-ui/og.html" (dict "page" . "line" (i18n "ui.tagline")) }}
 ```
 
-1200×630-as JPG Hugo image processinggel: bal oldalt a név (Montserrat 600),
-alatta egy sor (Lora) és a domain, jobbra a portré-rajz. Kimenet: `og:image`
-(abszolút URL, `/assets/og/<hash>.jpg`), `og:image:type/width/height/alt`,
-`twitter:card` (`summary_large_image`), `twitter:image` – ezeket az oldal ne
-írja ki még egyszer. Kulcsok: `page` (kötelező), `name` (alap:
-`params.armandsUI.og.name`, majd `site.Title`), `line` (alap: nyitóoldalon
-`params.armandsUI.og.line`, máshol az oldal címe). module.imports-os
-oldalaknál (CV, blog) a fontokhoz még egy mount kell:
+The partial renders a 1200×630 JPG with Hugo image processing: the name on the
+left (Montserrat 600), one line below it (Lora) and the domain, the portrait
+drawing on the right. It outputs `og:image` (absolute URL,
+`/assets/og/<hash>.jpg`), `og:image:type/width/height/alt`, `twitter:card`
+(`summary_large_image`) and `twitter:image`; the site must not print these a
+second time. Keys: `page` (required), `name` (default:
+`params.armandsUI.og.name`, then `site.Title`), `line` (default: on the home
+page `params.armandsUI.og.line`, elsewhere the page title). Sites that use
+`module.imports` (CV, blog) need one more mount for the fonts:
 
 ```toml
     [[module.imports.mounts]]
@@ -205,28 +169,51 @@ oldalaknál (CV, blog) a fontokhoz még egy mount kell:
       target = "assets/armands-ui/fonts"
 ```
 
-### Frissítési folyamat
+## Update workflow
 
-1. Módosítás **itt** (armands-ui), a réteg-fejlécben verzió-bejegyzéssel
-   (`vX.Y (dátum) – …`), commit + push (`main`).
-2. Minden oldal-repóban:
+1. Make the change **here**, add a version line to the layer header
+   (`vX.Y (date) – …`), commit and push (`main`).
+2. In every site repository:
    ```sh
    git submodule update --remote themes/armands-ui
-   node visual/runner.mjs && node visual/audit.mjs   # ahol van
-   git commit -am "armands-ui frissítés: …"          # a submodule-mutató
+   node visual/runner.mjs && node visual/audit.mjs   # where present
+   git commit -am "armands-ui update: …"             # the submodule pointer
    ```
-3. Cloudflare-build: a `scripts/with-latest-hugo.sh` lehúzza a submodule-t, ha
-   a build-környezet nem tette meg.
+3. Cloudflare build: `scripts/with-latest-hugo.sh` in the site repositories
+   fetches the submodule if the build environment has not done so.
 
-Új ikon: az Iconoir SVG az `assets/icons/` alá (azonos név = azonos tartalom
-minden oldalon). Oldal-specifikus felülírás: a projekt saját
-`assets/icons/<név>.svg`-je vagy `layouts/partials/…` fájlja (a projekt és az
-oldal-téma megelőzi az armands-ui-t).
+New icon: put the Iconoir SVG under `assets/icons/`. The same name means the
+same content on every site. Site-specific override: the project's own
+`assets/icons/<name>.svg` or `layouts/partials/…` file (the project and the
+site theme take precedence over armands-ui).
 
-### Licencek
+## Trying a change locally
 
-Iconoir 7.12 (MIT, a márkaikonok is), Simple Icons (CC0 1.0: `reddit.svg`,
-`keybase.svg`; a márkanevek és logók a tulajdonosaik védjegyei), Montserrat és
-Lora (SIL OFL 1.1). A portré-rajz (`assets/armands-ui/og/portrait.jpg`)
-Csavajda Dóra munkája, az armands-oldalak saját használatára. Font Awesome
-2026-12-05 óta nincs. Saját kód: MIT (`LICENSE`); részletek: `THIRD_PARTY_NOTICES.md`.
+There is no standalone build or test suite in this repository. A change is
+verified by building a consumer site:
+
+```sh
+git clone --recursive https://gitlab.com/bozsikarmand/armands-dev.git
+cd armands-dev
+# point the submodule at your working copy of armands-ui, then:
+npm install && npm run build      # pinned Hugo, output in public/
+npm test                          # visual regression + responsive audit
+```
+
+## Licence
+
+MIT for the original work, see [LICENSE](LICENSE). Bundled third-party files
+keep their own licences, with full texts in [`licenses/`](licenses/):
+
+- Iconoir 7.12 icons, including the brand icons: MIT;
+- Simple Icons (`reddit.svg`, `keybase.svg`): CC0 1.0; brand names and logos
+  are trademarks of their owners;
+- Montserrat and Lora fonts: SIL OFL 1.1.
+
+The portrait drawing (`assets/armands-ui/og/portrait.jpg`, by Dóra Csavajda) is
+not openly licensed and is for the armands sites only. Font Awesome has not
+been used since 2026-12-05. Details: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Author
+
+Armand Viktor Bozsik – <https://armands.site>
